@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de Gestão de Marketing Kepha</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1f3a"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: página institucional da Kepha que também é ferramenta de trabalho
+   IDEA: um site de acompanhamento — topo com o logo, o ano em 12 cartões, a lista do mês como linhas de agenda
+   PICTURE: o anel de progresso do ano no topo e os 12 cartões de mês com barras coloridas por status
+   COLOUR and TYPE: azul-escuro Kepha #0b1f3a dominante, azul #1f5fd1 de apoio, cores de status; Poppins
+   LAYOUT: nav fixa, faixa azul, cartões de mês, lista de uma linha por atividade que se abre em detalhes */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a0f1a);--card:light-dark(#fff,#121a2a);--ink:light-dark(#0f1a2e,#eef2fa);--mut:light-dark(#5d6880,#97a3bb);--line:light-dark(#e3e8f0,#24304a);--navy:#0b1f3a;--brand:light-dark(#0b1f3a,#a9c4ff);--acc:light-dark(#1f5fd1,#6aa6ff);--red:#d0182f;
+--c0:#8a94a6;--c1:#1f6fe0;--c2:#7b55d8;--c3:#d98a00;--c4:#14a066;--c5:#d0182f;--sh:0 1px 2px rgba(11,31,58,.06),0 6px 20px rgba(11,31,58,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></symbol>
+ <symbol id="i-vid" viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.nav img{height:34px;width:auto}
+.nav a{color:#c9d6ec;text-decoration:none;font-size:14px;font-weight:500;padding:8px 4px}.nav a:hover{color:#fff}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.d{background:var(--red)}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:#c9d6ec;border-radius:999px;padding:7px 16px;min-height:38px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.tabs button:hover{color:#fff}
+.inst{color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+@media(max-width:700px){.inst span{display:none}.inst{padding:8px 12px}}.tabs button[aria-selected=true]{background:#fff;color:#0b1f3a;font-weight:600}
+@media(max-width:700px){.nav .wrap{gap:10px}.nav img{height:26px}.tabs button{padding:6px 10px;font-size:13px}#addL{display:none}.nav .btn{padding:8px 12px}}
+@media(max-width:420px){.nav img{display:none}}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(70px,9vw,96px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(111,160,255,.22),transparent 65%)}
+.hg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}.hero h1 span{color:#8fb8ff}
+.hero p{color:#c4d2e8;max-width:58ch;margin:14px 0 0}
+.ring{display:flex;align-items:center;gap:22px;justify-content:flex-end}
+.ring svg{width:150px;height:150px;flex:none}.ring b{font-size:34px;font-weight:700}.ring small{display:block;color:#c4d2e8;font-size:13px}
+@media(max-width:800px){.hg{grid-template-columns:1fr}.ring{justify-content:flex-start}.ring svg{width:110px;height:110px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-52px;position:relative;z-index:2}
+.kp{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);border-top:4px solid var(--c)}
+.kp b{display:block;font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}.kp span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav class="nav"><div class="wrap"><img src="logo.png" alt="Kepha Venture Builder"><div class="tabs" role="tablist"><button role="tab" id="tPlano" aria-selected="true">Plano de marketing</button><button role="tab" id="tInsta" aria-selected="false">Instagram</button></div><span class="sp"></span><button class="btn g inst" id="inst" hidden><svg class="i"><use href="#i-dl"/></svg><span>Instalar app</span></button><button class="btn" id="add"><svg class="i"><use href="#i-plus"/></svg><span id="addL">Nova atividade</span></button></div></nav>
+<div id="pPlano">
+<header class="hero"><div class="wrap hg">
+  <div><h1>Marketing <span>2027</span><br>painel de gestão</h1>
+  <p>As atividades do plano executivo, mês a mês. Atualize o status, registre a conclusão, envie o que foi criado e cole o link do OneDrive ou da página.</p></div>
+  <div class="ring"><svg viewBox="0 0 120 120" id="ring"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#8fb8ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .8s"/></svg>
+  <div><b id="ringP">0%</b><small>do ano concluído</small><small id="ringN"></small></div></div>
+</div></header>
+<div class="wrap"><div class="kpis" id="kpi">
+  <div class="kp" style="--c:var(--brand)"><b>—</b><span>atividades no ano</span></div>
+  <div class="kp" style="--c:var(--c4)"><b>—</b><span>concluídas</span></div>
+  <div class="kp" style="--c:var(--c1)"><b>—</b><span>em andamento</span></div>
+  <div class="kp" style="--c:var(--c5)"><b>—</b><span>atrasadas</span></div>
+</div></div>
+
+<style>
+.sec{padding:40px 0 8px}.sec h2{font-size:clamp(22px,2.6vw,28px)}.sec .sub{color:var(--mut);margin:4px 0 18px;font-size:14px}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mc{background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;text-align:left;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.mc:hover{transform:translateY(-2px);border-color:var(--line)}
+.mc[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mc .mn{font-size:20px;font-weight:700;display:block}.mc .mt{font-size:12px;color:var(--mut);display:block;margin-bottom:10px}
+.mc[aria-pressed=true] .mt{color:#c4d2e8}
+.stk{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}.stk i{display:block;height:100%}
+.mc .dn{font-size:12px;margin-top:8px;display:block;font-weight:600}
+.mc.gen{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed var(--line);box-shadow:none;background:transparent}
+.mc.gen .mt{margin:0}.mc.gen .gc{font-size:13px;white-space:nowrap}.mc.gen .gc b{font-size:22px;margin-right:4px}
+.mc.gen[aria-pressed=true]{background:var(--navy);border:2px solid var(--navy)}
+.msel{appearance:none;margin-top:4px;border:1.5px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23889' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center/12px;border-radius:999px;padding:3px 26px 3px 10px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;min-height:30px;max-width:100%}
+.msel.no{border-color:var(--acc);color:var(--acc);border-style:dashed}
+@media(max-width:900px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}.mc{padding:10px}.mc .mn{font-size:16px}}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.note{font-size:12px;color:var(--mut);margin:12px 0 0}
+</style>
+<section class="sec" id="meses"><div class="wrap">
+  <h2>O ano em 12 meses</h2><p class="sub">Clique em um mês para ver as atividades. A barra mostra a situação de cada atividade.</p>
+  <div class="months" id="rail"></div>
+  <div class="leg" id="leg"></div>
+  <p class="note">Meses e prazos são uma distribuição proposta para alinhamento com a direção; ajuste conforme as prioridades aprovadas.</p>
+</div></section>
+
+<style>
+.lh{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin-bottom:14px}.lh h2{flex:1 1 260px}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--sh)}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:500;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chipf{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chipf i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chipf[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:var(--bg)}
+.fl select,.fl input{min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.fl input{flex:1 1 180px}
+</style>
+<section class="sec" id="atividades" style="padding-top:28px"><div class="wrap">
+  <div class="lh"><h2 id="lTitle">Atividades</h2>
+    <div class="seg" role="group" aria-label="Visão"><button id="vMes" aria-pressed="true">Mês</button><button id="vAno" aria-pressed="false">Ano inteiro</button></div></div>
+  <div class="fl"><div id="stChips" style="display:contents"></div>
+    <select id="fResp" aria-label="Filtrar por responsável"><option value="">Todos os responsáveis</option></select>
+    <input id="fQ" type="search" placeholder="Buscar atividade…" aria-label="Buscar">
+    <button class="chipf" id="selAll" aria-pressed="false">Selecionar todas</button></div>
+  <div class="bulk" id="bulk" hidden><b id="bulkN"></b><button class="btn d" id="bulkDel">Excluir selecionadas</button><button class="btn g" id="bulkClr">Limpar seleção</button></div>
+</div></section>
+
+<style>
+.grp{margin-bottom:26px}.grp h3{font-size:17px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}.grp h3 small{font-weight:400;color:var(--mut);font-size:13px}
+.hdr,.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 108px 190px 150px 120px 84px;gap:14px;align-items:center;padding:0 16px 0 20px}
+.hdr{font-size:12px;color:var(--mut);font-weight:600;padding-bottom:8px}
+.it{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:8px;position:relative;overflow:hidden}
+.it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sc)}
+.row{min-height:64px;padding-top:8px;padding-bottom:8px}
+.c-t{display:flex;gap:10px;align-items:flex-start}.c-t>div{min-width:0}
+.ck{display:grid;place-items:center;width:24px;height:24px;margin-top:1px;flex:none;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--acc);cursor:pointer;margin:0}
+.it.pk{box-shadow:0 0 0 2px var(--acc),var(--sh)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:17px;height:17px}.ib:hover{color:var(--acc);border-color:var(--acc)}
+.ib.del:hover{color:var(--red);border-color:var(--red)}.ib.del[data-arm="1"]{background:var(--red);border-color:var(--red);color:#fff}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:-4px 0 16px;position:sticky;top:72px;z-index:5}
+.bulk b{flex:1;font-weight:600}.bulk .btn{min-height:38px;padding:6px 14px;font-size:13px}.bulk .btn.g{color:#fff;border-color:rgba(255,255,255,.4)}
+.tt{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;line-height:1.3}
+.tt span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tt svg{color:var(--mut);transition:transform .2s}.it.open .tt svg{transform:rotate(180deg)}
+.tt:hover span{color:var(--acc)}.tt:focus-visible{outline:3px solid var(--acc);border-radius:4px}
+.fr{font-size:12px;color:var(--mut);font-weight:400;display:block;margin-top:2px}
+.av{display:flex}.av b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;border:2px solid var(--card);margin-left:-8px}.av b:first-child{margin-left:0}
+.pz{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;font-weight:500}.pz svg{color:var(--mut);width:16px;height:16px}
+.pz.late{color:var(--red)}
+.st{appearance:none;width:100%;min-height:38px;border:0;border-radius:999px;padding:6px 30px 6px 14px;font-size:13px;font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--sc) 15%,var(--card)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23889' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:var(--sc)}
+.st option{color:var(--ink);background:var(--card)}
+.fs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc);text-decoration:none}
+.fi:hover{background:var(--acc);color:#fff}.fi svg{width:17px;height:17px}
+.more{font-size:12px;color:var(--mut);font-weight:600}
+.upb{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--mut);cursor:pointer;position:relative}
+.upb:hover,.upb.drag{border-color:var(--acc);color:var(--acc)}.upb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.lkb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer}
+.lkb.on{background:var(--acc);color:#fff}.lkb.off{background:transparent;color:var(--mut);border:1.5px dashed var(--line)}.lkb.off:hover{color:var(--acc);border-color:var(--acc)}
+.lkb svg{width:15px;height:15px}
+.det{display:none;border-top:1px solid var(--line);padding:16px 20px 18px 20px;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
+.it.open .det{display:grid}
+.det p{margin:0;color:var(--mut);font-size:14px}.det .lb{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;font-weight:600}
+.det input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:12px;background:var(--bg);border-radius:999px;padding:3px 10px}
+.fl2{display:flex;flex-direction:column;gap:6px}
+.fc{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:4px 4px 4px 10px;font-size:13px}
+.fc a{flex:1;color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fc a:hover{color:var(--acc)}
+.fc button{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mut);display:grid;place-items:center}.fc button:hover{color:var(--red)}
+.fc button[data-arm="1"]{background:var(--red);color:#fff}
+.da{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.da .btn{min-height:38px;padding:6px 14px;font-size:13px}
+.empty{background:var(--card);border-radius:14px;padding:28px;color:var(--mut);text-align:center;box-shadow:var(--sh)}
+@media(max-width:1000px){.hdr{display:none}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"t t x" "p s s" "f a l";row-gap:10px;padding-top:12px;padding-bottom:12px}
+ .row>.c-t{grid-area:t}.row>.c-a{grid-area:a}.row>.c-p{grid-area:p}.row>.c-s{grid-area:s}.row>.c-f{grid-area:f}.row>.c-l{grid-area:l;justify-self:end}.row>.c-x{grid-area:x;align-self:start}
+ .det{grid-template-columns:1fr}}
+</style>
+<main class="wrap" style="padding-bottom:60px" id="list"><div class="empty" id="msg">Carregando atividades…</div></main>
+</div>
+
+<style>
+@media(max-width:800px){.ig .hg{grid-template-columns:1fr}}
+.tps{display:grid;gap:8px;font-size:14px;color:#c4d2e8}.tps div{display:grid;grid-template-columns:90px minmax(0,1fr) 28px;gap:10px;align-items:center}
+.tps i{display:block;height:8px;border-radius:99px;background:#8fb8ff}.tps .bg{background:rgba(255,255,255,.12);border-radius:99px}.tps b{color:#fff;text-align:right}
+.mrow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.mrow button{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
+.mrow button b{font-weight:600;color:var(--acc);margin-left:4px}
+.mrow button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.mrow button[aria-pressed=true] b{color:#8fb8ff}
+.drop{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:22px;margin:8px 0 22px;color:var(--mut);cursor:pointer;background:var(--card);font-size:14px;position:relative}
+.drop:hover,.drop.drag{border-color:var(--acc);color:var(--acc)}.drop svg{width:28px;height:28px}.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-bottom:60px}
+.pc{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.th{position:relative;display:block;aspect-ratio:4/5;background:linear-gradient(135deg,#0b1f3a,#1f5fd1);color:#fff;overflow:hidden}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;font-size:13px;padding:16px;text-align:center;color:#d7e3f7}.th .ph svg{width:40px;height:40px}
+.tp{position:absolute;left:10px;top:10px;background:rgba(11,31,58,.82);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.nb{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:999px}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#0b1f3a}.play svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.pb{padding:12px 14px 14px;display:grid;gap:8px;border-top:4px solid var(--sc)}
+.pt{all:unset;cursor:pointer;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt:hover{color:var(--acc)}.pt:focus-visible{outline:3px solid var(--acc)}
+.pm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.pm svg{width:15px;height:15px}
+.pa{display:flex;align-items:center;gap:8px}.pa .sp{flex:1}
+.fl3{display:grid;gap:6px}
+.met{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:20px;margin:6px 0 18px}
+.mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:14px}.mh h3{font-size:18px}.mh small{color:var(--mut);font-size:13px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.mi{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.mi label{font-size:12px;color:var(--mut);font-weight:600}
+.mi input{border:0;background:transparent;font-size:24px;font-weight:700;padding:2px 0;width:100%;color:var(--ink);min-height:38px}
+.mi input:focus{outline:none}.mi:focus-within{border-color:var(--acc)}
+.mi .dl{font-size:12px;font-weight:600;min-height:18px}.up1{color:var(--c4)}.dn1{color:var(--red)}.nt{color:var(--mut);font-weight:400}
+.mi.calc{background:color-mix(in srgb,var(--acc) 7%,var(--card));border-color:transparent}.mi.calc b{font-size:24px;font-weight:700;line-height:1.4}
+.sub2{font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 10px}
+.chh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.chh select{min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;height:220px;align-items:end;border-bottom:1.5px solid var(--line);padding-top:24px}
+.bc{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border:0;background:none;padding:0}
+.bc i{display:block;width:100%;max-width:46px;background:color-mix(in srgb,var(--acc) 35%,var(--card));border-radius:8px 8px 0 0;min-height:2px;transition:height .4s}
+.bc[aria-pressed=true] i{background:var(--acc)}
+.bc span{position:absolute;font-size:11px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.bl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;font-size:12px;color:var(--mut);text-align:center;padding-top:6px}
+@media(max-width:600px){.bc span{display:none}.bars{gap:4px;height:170px}.bl{gap:4px;font-size:10px}}
+.pmx{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}.pmx b{color:var(--ink);font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mgrid label{font-size:12px}
+.mgrid input{min-height:40px!important;padding:6px 8px!important;font-size:15px!important}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="pInsta" hidden>
+<header class="hero ig"><div class="wrap hg">
+  <div><h1>Instagram <span>2027</span></h1>
+  <p>O que foi produzido em cada mês: posts, carrosséis, reels e stories, com o arquivo criado, o link da publicação e as métricas de alcance e engajamento.</p></div>
+  <div class="tps" id="igTypes"></div>
+</div></header>
+<div class="wrap"><div class="kpis" id="igKpi">
+  <div class="kp" style="--c:var(--brand)"><b>—</b><span>produções no ano</span></div>
+  <div class="kp" style="--c:var(--c4)"><b>—</b><span>publicadas</span></div>
+  <div class="kp" style="--c:var(--c3)"><b>—</b><span>em produção ou aprovação</span></div>
+  <div class="kp" style="--c:var(--c1)"><b>—</b><span>no mês selecionado</span></div>
+</div></div>
+<section class="sec"><div class="wrap">
+  <div class="lh"><h2 id="igTitle">Instagram</h2><button class="btn" id="igAdd"><svg class="i"><use href="#i-plus"/></svg>Novo post</button></div>
+  <div class="mrow" id="igRail" aria-label="Meses"></div>
+  <div class="met">
+    <div class="mh"><h3 id="mTitle">Métricas da conta</h3><small>Preencha com os números do Instagram (Insights da conta) no fim do mês. As setas comparam com o mês anterior.</small></div>
+    <div class="mg" id="igAcc"></div>
+    <div class="sub2">Calculado a partir dos posts do mês</div>
+    <div class="mg" id="igAgg"></div>
+  </div>
+  <div class="met">
+    <div class="chh"><h3 style="font-size:18px">Evolução em 2027</h3><select id="chM" aria-label="Métrica do gráfico"></select></div>
+    <div class="bars" id="chB"></div><div class="bl" id="chL"></div>
+  </div>
+  <h3 style="font-size:18px;margin:26px 0 4px">Produções do mês</h3>
+  <label class="drop" id="igDrop"><svg class="i"><use href="#i-up"/></svg><span>Arraste imagens, vídeos, PDFs ou qualquer outro arquivo aqui, ou clique para escolher. <b>Cada arquivo vira um post deste mês.</b></span><input type="file" multiple></label>
+  <div class="grid" id="igGrid"><div class="empty">Carregando…</div></div>
+</div></section>
+</div>
+
+<style>
+dialog{border:0;border-radius:18px;padding:26px;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(11,31,58,.55)}
+dialog h3{font-size:22px;margin-bottom:16px}
+.fm{display:grid;gap:12px}.fm label{font-size:13px;color:var(--mut);display:grid;gap:4px;font-weight:500}
+.fm input,.fm select,.fm textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink)}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog{max-height:92vh;overflow:auto}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.act .sp{flex:1}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+</style>
+<dialog id="dlg"><form class="fm" id="fm">
+  <h3 id="dlgT">Atividade</h3>
+  <label>Título<input name="titulo" required></label>
+  <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
+  <div class="two"><label>Frente<input name="frente" list="dlF"></label><label>Responsável<input name="responsavel" list="dlR"></label></div>
+  <div class="two"><label>Mês<select name="mes" id="selMes"></select></label><label>Prazo<input type="date" name="prazo"></label></div>
+  <div class="act"><button class="btn d" type="button" id="del">Excluir</button><span class="sp"></span><button class="btn g" type="button" id="cancel">Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+</form><datalist id="dlF"></datalist><datalist id="dlR"></datalist></dialog>
+<dialog id="dlg2"><form class="fm" id="fm2">
+  <h3 id="dlg2T">Post</h3>
+  <label>Título<input name="titulo" required placeholder="Ex.: Reels lançamento Smart Vision"></label>
+  <div class="two"><label>Formato<select name="tipo"><option>Post</option><option>Carrossel</option><option>Reels</option><option>Stories</option><option>Vídeo</option></select></label><label>Status<select name="status"><option>Em produção</option><option>Em aprovação</option><option>Aprovado</option><option>Publicado</option></select></label></div>
+  <div class="two"><label>Mês<select name="mes" id="selMes2"></select></label><label>Data de publicação<input type="date" name="data"></label></div>
+  <label>Legenda / observações<textarea name="legenda" rows="3"></textarea></label>
+  <label>Link do post ou do OneDrive<input type="url" name="link" placeholder="https://…"></label>
+  <div><span style="font-size:13px;color:var(--mut);font-weight:500">Métricas do post (Insights)</span>
+  <div class="mgrid" id="pmFields"></div></div>
+  <div><span class="lb" style="font-size:13px;color:var(--mut);font-weight:500">Arquivos</span><div class="fl3" id="dlgFiles"></div>
+  <label class="drop" style="margin:8px 0 0;padding:14px"><svg class="i"><use href="#i-up"/></svg><span id="dlgUpL">Adicionar arquivo (qualquer formato)</span><input type="file" multiple name="novos"></label></div>
+  <div class="act"><button class="btn d" type="button" id="del2">Excluir</button><span class="sp"></span><button class="btn g" type="button" id="cancel2">Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="supa.js"></script>
+<script>
+{
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const ABR=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const ST=['Não iniciada','Em andamento','Em revisão','Aguardando aprovação','Concluída','Bloqueada'];
+const AVC=['#1f5fd1','#0b1f3a','#14a066','#7b55d8','#d98a00','#c2416b','#0f8a9d'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const mesAtual=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const fmt=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';
+const late=r=>r.status!=='Concluída'&&r.prazo&&r.prazo<hoje();
+const nomeMes=k=>!k||k==='geral'?'Geral (sem mês)':MES[+k.slice(5)-1]+' '+k.slice(0,4);
+const mk=r=>r.mes||'geral';
+const lastDay=k=>{const y=+k.slice(0,4),m=+k.slice(5);return k+'-'+pad(new Date(y,m,0).getDate())};
+const okUrl=u=>/^https:\/\/\S+$/i.test(u||'');
+const sIdx=s=>Math.max(0,ST.indexOf(s));
+const ico=(id,c='i')=>`<svg class="${c}"><use href="#i-${id}"/></svg>`;
+const SK='kepha-painel-estado-v1';let ST0={};try{ST0=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+let db=null,assets=null,col=null,rows=[],loaded=false,sel=ST0.sel||null,view=ST0.view==='ano'?'ano':'mes',pending=false,editId=null,delArm=false,fSt='';
+const open=new Set(),chain={},picked=new Set();
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3800)}
+function months(){const s=new Set(rows.map(r=>r.mes).filter(Boolean));for(let m=1;m<=12;m++)s.add('2027-'+pad(m));return [...s].sort()}
+function filtered(){const rp=$('#fResp').value,q=$('#fQ').value.trim().toLowerCase();
+  return rows.filter(r=>(!fSt||(fSt==='__late'?late(r):r.status===fSt))&&(!rp||r.responsavel===rp)&&(!q||[r.titulo,r.descricao,r.frente,r.responsavel].join(' ').toLowerCase().includes(q)))}
+const sortRows=a=>a.sort((x,y)=>(x.prazo||'9').localeCompare(y.prazo||'9')||(x.ordem||0)-(y.ordem||0)||(x.titulo||'').localeCompare(y.titulo||''));
+function people(s){return String(s||'').split(/\s*\+\s*|\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function avatars(s){return people(s).slice(0,3).map(p=>`<b style="background:${AVC[hash(p)%AVC.length]}" title="${esc(p)}">${esc(p.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</b>`).join('')}
+function fileKind(f){if(f.wrap)return 'doc';const t=f.tipo||'';if(t.startsWith('image/'))return 'img';if(t.startsWith('video/'))return 'vid';return 'doc'}
+const fh=f=>f.wrap?`href="#" data-dl="${esc(f.id)}" data-nome="${esc(f.nome)}"`:`href="${esc(fileUrl(f,fileKind(f)==='doc'&&f.tipo!=='application/pdf'))}" target="_blank" rel="noopener"`;
+const MAXB=32*1024*1024;
+const NATIVE=t=>/^(image\/(png|jpe?g|gif|webp|svg\+xml)|video\/(mp4|webm|quicktime)|application\/pdf|text\/(plain|csv|markdown))$/.test(t||'');
+function b64of(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(r.error);r.readAsDataURL(f)})}
+async function wrapUpload(f){
+  if(f.size*1.37+400>MAXB)throw {big:true};
+  const b64=await b64of(f);
+  const blob=new Blob(['{"kepha":1,"nome":',JSON.stringify(f.name),',"tipo":',JSON.stringify(f.type||''),',"b64":"',b64,'"}'],{type:'application/json'});
+  const a=await assets.upload(blob);return {id:a.id,nome:f.name,tipo:f.type||'',tam:f.size,wrap:true}}
+async function storeFile(f){
+  if(f.size>LIMITE_ARQ)throw {big:true};
+  const a=await assets.upload(f);return {id:a.id,url:a.url,nome:f.name,tipo:a.contentType||f.type||'',tam:a.sizeBytes||f.size}}
+function upErr(f,e){toast(e&&e.big?f.name+' passa do limite de '+Math.round(LIMITE_ARQ/1048576)+' MB por arquivo. Salve no OneDrive e cole o link.':'Falha ao enviar '+f.name+(e&&e.message?': '+e.message:'.'))}
+let dls=null;
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-dl]');if(!a)return;e.preventDefault();
+  const nome=a.dataset.nome||'arquivo';
+  if(!dls){try{dls=window.claude?await claude.use('downloads'):null}catch(x){dls=null}}
+  if(!dls){toast('Não foi possível preparar o download.');return}
+  try{toast('Preparando '+nome+'…');const res=await fetch(fileUrl({id:a.dataset.dl}));if(!res.ok)throw 0;
+    const j=await res.json(),bin=atob(j.b64||''),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    const blob=new Blob([u8]);
+    try{await dls.save({filename:nome,data:blob})}
+    catch(err){if(err&&err.code==='rejected_extension'){
+        if(!window.JSZip)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+        const z=new JSZip();z.file(nome,u8);await dls.save({filename:nome.replace(/\.[^.]*$/,'')+'.zip',data:await z.generateAsync({type:'blob'})});toast('Este formato é entregue dentro de um .zip.')}
+      else if(err&&err.code!=='declined')throw err}
+  }catch(x){toast('Não foi possível baixar '+nome+'.')}});
+
+function renderTop(){
+  const t=rows.length,c=rows.filter(r=>r.status==='Concluída').length,a=rows.filter(r=>r.status==='Em andamento').length,l=rows.filter(late).length,p=t?Math.round(c/t*100):0;
+  [t,c,a,l].forEach((v,i)=>$('#kpi').children[i].querySelector('b').textContent=v);
+  $('#ringP').textContent=p+'%';$('#ringN').textContent=c+' de '+t+' atividades';
+  $('#ringArc').setAttribute('stroke-dasharray',(p/100*314.16).toFixed(1)+' 400');
+}
+function renderRail(){
+  const gr=rows.filter(r=>!r.mes),gn=gr.length;
+  $('#rail').innerHTML=`<button class="mc gen" data-m="geral" aria-pressed="${view==='mes'&&sel==='geral'}"><span><span class="mn">Geral</span><span class="mt">Cadastre aqui e depois escolha o mês de cada atividade</span></span><span class="gc"><b>${gn}</b> sem mês definido</span></button>`+months().map(k=>{const rs=rows.filter(r=>r.mes===k),n=rs.length,c=rs.filter(r=>r.status==='Concluída').length;
+    const seg=ST.map((s,i)=>{const q=rs.filter(r=>r.status===s).length;return q?`<i style="width:${q/n*100}%;background:var(--c${i})"></i>`:''}).join('');
+    return `<button class="mc" data-m="${esc(k)}" aria-pressed="${view==='mes'&&k===sel}"><span class="mn">${ABR[+k.slice(5)-1]}</span><span class="mt">${n} atividade${n===1?'':'s'}</span><span class="stk">${seg}</span><span class="dn">${c}/${n} concluídas</span></button>`}).join('');
+  $('#leg').innerHTML=ST.map((s,i)=>`<span><i style="background:var(--c${i})"></i>${s}</span>`).join('');
+}
+function renderChips(){
+  const base=rows.filter(r=>view==='ano'||mk(r)===sel);
+  const opts=[['','Todas',base.length,'var(--brand)'],...ST.map((s,i)=>[s,s,base.filter(r=>r.status===s).length,`var(--c${i})`]),['__late','Atrasadas',base.filter(late).length,'var(--red)']];
+  $('#stChips').innerHTML=opts.filter(o=>o[0]===''||o[2]||o[0]===fSt).map(o=>`<button class="chipf" data-s="${esc(o[0])}" aria-pressed="${fSt===o[0]}"><i style="background:${o[3]}"></i>${esc(o[1])} · ${o[2]}</button>`).join('');
+  const keep=$('#fResp').value,rs=[...new Set(rows.map(r=>r.responsavel).filter(Boolean))].sort();
+  $('#fResp').innerHTML='<option value="">Todos os responsáveis</option>'+rs.map(x=>`<option${x===keep?' selected':''}>${esc(x)}</option>`).join('');
+  $('#dlR').innerHTML=rs.map(x=>`<option value="${esc(x)}">`).join('');
+  $('#dlF').innerHTML=[...new Set(rows.map(r=>r.frente).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join('');
+}
+function itemHtml(r){
+  const i=sIdx(r.status),fs=r.arquivos||[],L=late(r);
+  const fIcons=fs.slice(0,3).map(f=>`<a class="fi" ${fh(f)} title="${esc(f.nome)}">${ico(fileKind(f))}</a>`).join('')+(fs.length>3?`<span class="more">+${fs.length-3}</span>`:'');
+  const fList=fs.map((f,j)=>`<div class="fc">${ico(fileKind(f))}<a ${fh(f)}>${esc(f.nome)}</a><button data-act="rm" data-i="${j}" aria-label="Remover ${esc(f.nome)}">${ico('x')}</button></div>`).join('')||'<p>Nenhum arquivo enviado.</p>';
+  return `<article class="it${open.has(r.id)?' open':''}${picked.has(r.id)?' pk':''}" data-id="${esc(r.id)}" style="--sc:var(--c${i})">
+  <div class="row">
+    <div class="c-t"><label class="ck" title="Selecionar"><input type="checkbox" data-act="pick" aria-label="Selecionar ${esc(r.titulo)}"${picked.has(r.id)?' checked':''}></label><div><button class="tt" data-act="tog" aria-expanded="${open.has(r.id)}"><span>${esc(r.titulo||'Sem título')}</span>${ico('chev')}</button>${r.frente?`<span class="fr">${esc(r.frente)}</span>`:''}<select class="msel${r.mes?'':' no'}" data-f="mes" aria-label="Mês de ${esc(r.titulo)}"><option value="">${r.mes?'Mover para Geral':'Escolher mês…'}</option>${K12().map(k=>`<option value="${k}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('')}</select></div></div>
+    <div class="c-a av">${avatars(r.responsavel)}</div>
+    <div class="c-p pz${L?' late':''}" title="${L?'Atrasada':'Prazo'}">${ico('cal')}${fmt(r.prazo)}</div>
+    <div class="c-s"><select class="st" data-f="status" aria-label="Status de ${esc(r.titulo)}">${ST.map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="c-f fs">${fIcons}<label class="upb" title="Enviar arquivo (qualquer formato)">${ico('up')}<input type="file" multiple data-act="up" aria-label="Enviar arquivo"></label></div>
+    <div class="c-l">${okUrl(r.link)?`<a class="lkb on" href="${esc(r.link)}" target="_blank" rel="noopener">${ico('ext')}Abrir link</a>`:`<button class="lkb off" data-act="addlink">${ico('link')}Add link</button>`}</div>
+    <div class="c-x acts"><button class="ib" data-act="edit" title="Editar" aria-label="Editar ${esc(r.titulo)}">${ico('edit')}</button><button class="ib del" data-act="delrow" title="Excluir" aria-label="Excluir ${esc(r.titulo)}">${ico('trash')}</button></div>
+  </div>
+  <div class="det">
+    <div><span class="lb">Descrição</span><p>${esc(r.descricao||'Sem descrição.')}</p><div class="tags">${r.responsavel?`<span>${esc(r.responsavel)}</span>`:''}${r.frente?`<span>${esc(r.frente)}</span>`:''}${L?'<span style="background:var(--red);color:#fff">Atrasada</span>':''}</div>
+      <div class="da"><button class="btn g" data-act="edit">Editar atividade</button></div></div>
+    <div><label><span class="lb">Data de conclusão</span><input type="date" data-f="conclusao" value="${esc(r.conclusao||'')}"></label>
+      <label style="display:block;margin-top:12px"><span class="lb">Link (OneDrive ou página)</span><input type="url" inputmode="url" data-f="link" placeholder="https://…" value="${esc(r.link||'')}"></label></div>
+    <div><span class="lb">Arquivos</span><div class="fl2">${fList}</div></div>
+  </div></article>`;
+}
+function groupHtml(k,rs,title){
+  const c=rs.filter(r=>r.status==='Concluída').length;
+  return `<div class="grp">${title?`<h3>${esc(nomeMes(k))}<small>${c} de ${rs.length} concluídas</small></h3>`:''}
+  ${rs.length?'<div class="hdr"><span style="padding-left:34px">Atividade</span><span>Resp.</span><span>Prazo</span><span>Status</span><span>Arquivos</span><span>Link</span><span style="text-align:right">Ações</span></div>'+sortRows(rs).map(itemHtml).join(''):(k==='geral'?'<div class="empty">Nenhuma atividade em Geral. Use “Nova atividade” para cadastrar aqui e depois escolha o mês na própria linha.</div>':'<div class="empty">Nenhuma atividade neste mês com esses filtros.</div>')}</div>`;
+}
+function renderList(){
+  const a=document.activeElement;
+  if(a&&$('#list').contains(a)&&a.matches('input[type=url],input[type=date]')){pending=true;return}
+  pending=false;
+  if(!rows.length){$('#list').innerHTML='<div class="empty">Nenhuma atividade cadastrada ainda. Use “Nova atividade”: ela entra em Geral e depois você escolhe o mês na própria linha.</div>';return}
+  const f=filtered();
+  if(view==='mes'){$('#lTitle').textContent=sel==='geral'?'Geral: atividades sem mês':'Atividades de '+nomeMes(sel);$('#list').innerHTML=groupHtml(sel,f.filter(r=>mk(r)===sel),false)}
+  else{$('#lTitle').textContent='Atividades de 2027';const ks=['geral',...months()].filter(k=>f.some(r=>mk(r)===k));$('#list').innerHTML=ks.length?ks.map(k=>groupHtml(k,f.filter(r=>mk(r)===k),true)).join(''):'<div class="empty">Nenhuma atividade com esses filtros.</div>'}
+}
+function render(){
+  if(!sel){const c=mesAtual();sel=months().includes(c)?c:'geral'}
+  persist();
+  renderTop();renderRail();renderChips();renderList();bulkUi();
+}
+
+function save(id,patch){
+  if(!col){toast('Sem conexão com o banco de dados.');return Promise.resolve()}
+  patch.atualizadoEm=new Date().toISOString();
+  const p=(chain[id]||Promise.resolve()).then(()=>col.doc(id).update(patch)).catch(e=>toast('Não foi possível salvar: '+(e&&e.message||e)));
+  chain[id]=p;return p;
+}
+async function upload(id,files){
+  if(!assets){toast('Envio de arquivos indisponível: confira a conexão com o Supabase.');return}
+  const r=rows.find(x=>x.id===id);if(!r)return;const arr=[...(r.arquivos||[])];let ok=0;
+  for(const f of files){
+    toast('Enviando '+f.name+'…');
+    try{arr.push(await storeFile(f));ok++}catch(e){upErr(f,e)}
+  }
+  if(ok){await save(id,{arquivos:arr});toast(ok+' arquivo(s) anexado(s).')}
+}
+
+function visibleIds(){const f=filtered();return (view==='mes'?f.filter(r=>mk(r)===sel):f).map(r=>r.id)}
+function bulkUi(){for(const id of [...picked])if(!rows.some(r=>r.id===id))picked.delete(id);
+  const n=picked.size;$('#bulk').hidden=!n;$('#bulkN').textContent=n+(n===1?' atividade selecionada':' atividades selecionadas');
+  const v=visibleIds();$('#selAll').setAttribute('aria-pressed',!!v.length&&v.every(id=>picked.has(id)));
+  $('#bulkDel').textContent='Excluir selecionadas';delete $('#bulkDel').dataset.arm}
+$('#selAll').onclick=()=>{const v=visibleIds(),all=v.length&&v.every(id=>picked.has(id));v.forEach(id=>all?picked.delete(id):picked.add(id));renderList();bulkUi()};
+$('#bulkClr').onclick=()=>{picked.clear();renderList();bulkUi()};
+$('#bulkDel').onclick=async()=>{const b=$('#bulkDel');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmar exclusão de '+picked.size;return}
+  const ids=[...picked];let ok=0;b.textContent='Excluindo…';
+  for(const id of ids){try{await col.doc(id).delete();picked.delete(id);ok++}catch(e){}}
+  toast(ok+' atividade(s) excluída(s).');bulkUi()};
+function setView(){$('#vMes').setAttribute('aria-pressed',view==='mes');$('#vAno').setAttribute('aria-pressed',view==='ano')}
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel=b.dataset.m;view='mes';fSt='';setView();render();$('#atividades').scrollIntoView({behavior:'smooth'})});
+$('#vMes').onclick=()=>{view='mes';setView();render()};$('#vAno').onclick=()=>{view='ano';setView();render()};
+$('#stChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fSt=b.dataset.s;renderChips();renderList()});
+$('#fResp').addEventListener('change',renderList);$('#fQ').addEventListener('input',renderList);
+
+const L=$('#list');
+L.addEventListener('change',e=>{
+  const t=e.target,it=t.closest('.it');if(!it)return;const id=it.dataset.id,r=rows.find(x=>x.id===id);
+  if(t.dataset.act==='up'){upload(id,[...t.files]);t.value='';return}
+  if(t.dataset.act==='pick'){t.checked?picked.add(id):picked.delete(id);it.classList.toggle('pk',t.checked);bulkUi();return}
+  const f=t.dataset.f;if(!f)return;const v=t.value.trim();
+  if(f==='link'&&v&&!okUrl(v)){toast('Use um link completo começando com https://');return}
+  const patch={[f]:v};
+  if(f==='mes'){if(v&&!r.prazo)patch.prazo=lastDay(v);save(id,patch);toast(v?'Movida para '+nomeMes(v)+'.':'Movida para Geral.');return}
+  if(f==='status'){it.style.setProperty('--sc','var(--c'+sIdx(v)+')');if(v==='Concluída'&&!r.conclusao)patch.conclusao=hoje()}
+  if(f==='conclusao'&&v&&r.status!=='Concluída')patch.status='Concluída';
+  save(id,patch);
+});
+L.addEventListener('focusout',()=>setTimeout(()=>{if(pending)renderList()},50));
+L.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const it=b.closest('.it'),id=it&&it.dataset.id;
+  const act=b.dataset.act;
+  if(act==='tog'){open.has(id)?open.delete(id):open.add(id);it.classList.toggle('open');b.setAttribute('aria-expanded',open.has(id))}
+  if(act==='addlink'){open.add(id);it.classList.add('open');it.querySelector('input[data-f=link]').focus()}
+  if(act==='edit')openDlg(id);
+  if(act==='delrow'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.title='Clique de novo para confirmar';toast('Clique de novo no botão vermelho para excluir.');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.title='Excluir'}},4000);return}
+    try{await col.doc(id).delete();picked.delete(id);bulkUi();toast('Atividade excluída.')}catch(e){toast('Não foi possível excluir.')}}
+  if(act==='rm'){const r=rows.find(x=>x.id===id),i=+b.dataset.i,f=r.arquivos[i];
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';toast('Clique de novo no botão vermelho para remover '+f.nome+'.');return}
+    await save(id,{arquivos:r.arquivos.filter((_,j)=>j!==i)});if(assets)assets.delete(f.id).catch(()=>{});toast('Arquivo removido.')}
+});
+['dragover','dragleave','drop'].forEach(ev=>L.addEventListener(ev,e=>{const u=e.target.closest('.upb');if(!u)return;e.preventDefault();u.classList.toggle('drag',ev==='dragover');if(ev==='drop')upload(u.closest('.it').dataset.id,[...e.dataTransfer.files])}));
+
+const dlg=$('#dlg'),fm=$('#fm');
+function openDlg(id){
+  editId=id;delArm=false;$('#del').textContent='Excluir';$('#del').style.display=id?'':'none';
+  const r=rows.find(x=>x.id===id)||{mes:view==='mes'&&sel!=='geral'?sel:''};
+  $('#dlgT').textContent=id?'Editar atividade':'Nova atividade';
+  const ms=months();if(r.mes&&!ms.includes(r.mes))ms.push(r.mes);
+  $('#selMes').innerHTML='<option value="">Geral (definir depois)</option>'+ms.sort().map(k=>`<option value="${esc(k)}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('');
+  for(const n of ['titulo','descricao','frente','responsavel','prazo'])fm.elements[n].value=r[n]||'';
+  dlg.showModal();fm.elements.titulo.focus();
+}
+$('#add').onclick=()=>{if(!col){toast('Abra o painel conectado para adicionar.');return}tab==='insta'?openIg(null):openDlg(null)};
+$('#cancel').onclick=()=>dlg.close();
+$('#del').onclick=async()=>{if(!delArm){delArm=true;$('#del').textContent='Confirmar exclusão';return}
+  const id=editId;dlg.close();try{await col.doc(id).delete();toast('Atividade excluída.')}catch(e){toast('Não foi possível excluir.')}};
+fm.addEventListener('submit',async e=>{e.preventDefault();
+  const d={};for(const n of ['titulo','descricao','frente','responsavel','prazo','mes'])d[n]=fm.elements[n].value.trim();
+  if(!d.titulo)return;
+  if(d.mes&&!d.prazo)d.prazo=lastDay(d.mes);dlg.close();
+  if(editId){save(editId,d)}else{
+    const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{await col.doc(id).set({...d,status:'Não iniciada',conclusao:'',link:'',arquivos:[],ordem:Date.now(),atualizadoEm:new Date().toISOString()});sel=d.mes||'geral';view='mes';setView();toast(d.mes?'Atividade criada.':'Atividade criada em Geral. Escolha o mês na própria linha quando quiser.')}catch(e){toast('Não foi possível criar a atividade.')}
+  }});
+
+/* ---------- Instagram ---------- */
+const IST=['Em produção','Em aprovação','Aprovado','Publicado'],ISC=['var(--c1)','var(--c3)','var(--c2)','var(--c4)'],ITP=['Post','Carrossel','Reels','Stories','Vídeo'];
+let igCol=null,ig=[],igLoaded=false,igSel=null,tab='plano',igEdit=null,igFiles=[],igDel=false;
+const ACC=[['seguidores','Seguidores (fim do mês)'],['novosSeguidores','Novos seguidores'],['alcance','Contas alcançadas'],['impressoes','Impressões'],['visitasPerfil','Visitas ao perfil'],['cliquesSite','Cliques no link da bio']];
+const PM=[['alcance','Alcance'],['impressoes','Impressões'],['visualizacoes','Visualizações'],['curtidas','Curtidas'],['comentarios','Comentários'],['compartilhamentos','Compartilh.'],['salvamentos','Salvamentos'],['cliques','Cliques']];
+let igm={},igmCol=null;
+const nf=n=>n==null||n===''||isNaN(n)?'—':Number(n).toLocaleString('pt-BR');
+const pf=n=>isFinite(n)?(n*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+const pnum=v=>{v=String(v||'').trim().replace(/\./g,'').replace(',','.');if(v==='')return null;const n=Number(v);return isFinite(n)?n:null};
+const inter=m=>m?['curtidas','comentarios','compartilhamentos','salvamentos'].reduce((s,k)=>s+(+m[k]||0),0):0;
+const prevK=k=>{const m=+k.slice(5);return m>1?'2027-'+pad(m-1):null};
+function aggMonth(k){const ps=ig.filter(p=>p.mes===k),pub=ps.filter(p=>p.status==='Publicado').length;let al=0,it=0,vi=0,rs=[];
+  for(const p of ps){const m=p.metricas||{};al+=+m.alcance||0;it+=inter(m);vi+=+m.visualizacoes||0;if(+m.alcance)rs.push(inter(m)/m.alcance)}
+  return {posts:ps.length,pub,alcance:al,inter:it,vis:vi,taxa:rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:NaN}}
+const CHM=[...ACC.map(([k,l])=>[k,l,'acc']),['inter','Interações nos posts','agg'],['taxa','Taxa de engajamento média','agg'],['pub','Posts publicados','agg']];
+function chVal(k,key){const c=CHM.find(x=>x[0]===key);if(c[2]==='acc'){const v=igm[k]&&igm[k][key];return v==null?null:+v}const a=aggMonth(k);return key==='taxa'?(isFinite(a.taxa)?a.taxa:null):a[key]}
+function renderMetrics(){const k=igSel,cur=igm[k]||{},pv=prevK(k),pr=pv?igm[pv]||{}:{};
+  $('#mTitle').textContent='Métricas da conta em '+nomeMes(k);
+  const a=document.activeElement;if(!(a&&$('#igAcc').contains(a)))
+  $('#igAcc').innerHTML=ACC.map(([f,l])=>{const v=cur[f],p=pr[f];let d='<span class="nt">'+(pv?'sem comparação':'primeiro mês')+'</span>';
+    if(v!=null&&p!=null&&+p){const r=(v-p)/p;d=`<span class="${r>=0?'up1':'dn1'}">${r>=0?'▲':'▼'} ${pf(Math.abs(r))} vs. ${ABR[+pv.slice(5)-1]}</span>`}
+    return `<div class="mi"><label for="m-${f}">${l}</label><input id="m-${f}" inputmode="numeric" data-m="${f}" value="${v==null?'':esc(nf(v))}" placeholder="—"><span class="dl">${d}</span></div>`}).join('');
+  const g=aggMonth(k);
+  $('#igAgg').innerHTML=[['Produções no mês',nf(g.posts)],['Publicadas',nf(g.pub)],['Alcance dos posts',nf(g.alcance)],['Visualizações (vídeos)',nf(g.vis)],['Interações',nf(g.inter)],['Taxa de engajamento média',pf(g.taxa)]].map(([l,v])=>`<div class="mi calc"><label>${l}</label><b>${v}</b></div>`).join('');
+  const key=$('#chM').value||'seguidores',vals=K12().map(m=>chVal(m,key)),mx=Math.max(0,...vals.filter(v=>v!=null));
+  $('#chB').innerHTML=K12().map((m,i)=>{const v=vals[i],hp=v!=null&&mx?Math.max(1,v/mx*100):0;return `<button class="bc" data-m="${m}" aria-pressed="${m===k}" title="${esc(nomeMes(m))}: ${v==null?'sem dado':(key==='taxa'?pf(v):nf(v))}"><i style="height:${hp}%"></i><span style="bottom:calc(${hp}% + 4px)">${v==null?'':(key==='taxa'?pf(v):nf(v))}</span></button>`}).join('');
+  $('#chL').innerHTML=ABR.map(x=>`<span>${x}</span>`).join('')}
+$('#chM').innerHTML=CHM.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('#chM').addEventListener('change',renderMetrics);
+$('#chB').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){igSel=b.dataset.m;renderIg()}});
+$('#igAcc').addEventListener('change',e=>{const t=e.target;if(!t.dataset.m||!igmCol)return;const v=pnum(t.value);
+  if(t.value.trim()&&v==null){toast('Digite só números.');return}
+  const d={...(igm[igSel]||{}),[t.dataset.m]:v,atualizadoEm:new Date().toISOString()};igm[igSel]=d;
+  igmCol.doc(igSel).set(d).catch(()=>toast('Não foi possível salvar a métrica.'));t.value=v==null?'':nf(v)});
+$('#igAcc').addEventListener('focusout',()=>setTimeout(()=>{if(!$('#igAcc').contains(document.activeElement))renderMetrics()},60));
+$('#pmFields').innerHTML=PM.map(([k,l])=>`<label>${l}<input inputmode="numeric" name="pm_${k}" placeholder="—"></label>`).join('');
+const K12=()=>Array.from({length:12},(_,i)=>'2027-'+pad(i+1));
+function persist(){try{localStorage.setItem(SK,JSON.stringify({sel,view,igSel,tab}))}catch(e){}}
+function setTab(t,noHash){tab=t;persist();$('#pPlano').hidden=t!=='plano';$('#pInsta').hidden=t!=='insta';
+  $('#tPlano').setAttribute('aria-selected',t==='plano');$('#tInsta').setAttribute('aria-selected',t==='insta');
+  $('#addL').textContent=t==='insta'?'Novo post':'Nova atividade';
+  if(!noHash){try{history.replaceState(null,'',t==='insta'?'#instagram':location.pathname+location.search)}catch(e){}}
+  if(t==='insta')renderIg();window.scrollTo(0,0)}
+$('#tPlano').onclick=()=>setTab('plano');$('#tInsta').onclick=()=>setTab('insta');
+window.addEventListener('hashchange',()=>setTab(location.hash==='#instagram'?'insta':'plano',true));
+function media(f){const u=esc(fileUrl(f)),k=fileKind(f);
+  if(k==='img')return `<img src="${u}" loading="lazy" alt="${esc(f.nome)}">`;
+  if(k==='vid')return `<video src="${u}#t=0.5" muted preload="metadata" playsinline></video><span class="play">${ico('play','i')}</span>`;
+  return `<span class="ph">${ico('doc')}<span>${esc(f.nome)}</span></span>`}
+function igCard(p){const fs=p.arquivos||[],f=fs[0],i=Math.max(0,IST.indexOf(p.status));
+  const th=f?`<a class="th" ${fh(f)} title="Abrir ${esc(f.nome)}">`:'<div class="th">';
+  return `<article class="pc" data-id="${esc(p.id)}" style="--sc:${ISC[i]}">${th}${f?media(f):`<span class="ph">${ico('img')}<span>Sem arquivo ainda</span></span>`}<span class="tp">${esc(p.tipo||'Post')}</span>${fs.length>1?`<span class="nb">1/${fs.length}</span>`:''}${f?'</a>':'</div>'}
+  <div class="pb"><button class="pt" data-act="iedit" title="${esc(p.titulo)}">${esc(p.titulo||'Sem título')}</button>
+  <div class="pm">${ico('cal')}${p.data?'Publicação '+fmt(p.data):'Sem data de publicação'}</div>
+  ${p.metricas&&(+p.metricas.alcance||inter(p.metricas))?`<div class="pmx"><span>Alcance <b>${nf(p.metricas.alcance)}</b></span><span>Interações <b>${nf(inter(p.metricas))}</b></span>${+p.metricas.alcance?`<span>Eng. <b>${pf(inter(p.metricas)/p.metricas.alcance)}</b></span>`:''}</div>`:`<div class="pmx"><button class="lkb off" style="min-height:30px;padding:3px 10px" data-act="iedit">+ métricas</button></div>`}
+  <select class="st" data-if="status" aria-label="Status" style="--sc:${ISC[i]}">${IST.map(s=>`<option${s===p.status?' selected':''}>${s}</option>`).join('')}</select>
+  <div class="pa"><button class="ib" data-act="iedit" title="Editar" aria-label="Editar ${esc(p.titulo)}">${ico('edit')}</button><button class="ib del" data-act="idel" title="Excluir" aria-label="Excluir ${esc(p.titulo)}">${ico('trash')}</button><label class="upb" title="Enviar mais arquivos">${ico('up')}<input type="file" multiple data-act="iup" aria-label="Enviar arquivo"></label><span class="sp"></span>${okUrl(p.link)?`<a class="lkb on" href="${esc(p.link)}" target="_blank" rel="noopener">${ico('ext')}Ver post</a>`:`<button class="lkb off" data-act="iedit">${ico('link')}Add link</button>`}</div></div></article>`}
+function renderIg(){
+  if(!igSel){const c=mesAtual();igSel=K12().includes(c)?c:'2027-01'}
+  persist();
+  const t=ig.length,pu=ig.filter(p=>p.status==='Publicado').length,an=ig.filter(p=>p.status!=='Publicado').length,ms=ig.filter(p=>p.mes===igSel);
+  [t,pu,an,ms.length].forEach((v,i)=>$('#igKpi').children[i].querySelector('b').textContent=v);
+  const mx=Math.max(1,...ITP.map(x=>ig.filter(p=>p.tipo===x).length));
+  $('#igTypes').innerHTML=ITP.map(x=>{const n=ig.filter(p=>p.tipo===x).length;return `<div><span>${x}</span><span class="bg"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`}).join('');
+  $('#igRail').innerHTML=K12().map(k=>`<button data-m="${k}" aria-pressed="${k===igSel}">${ABR[+k.slice(5)-1]}<b>${ig.filter(p=>p.mes===k).length}</b></button>`).join('');
+  $('#igTitle').textContent='Produzido em '+nomeMes(igSel);
+  renderMetrics();
+  if(!igLoaded&&!col)return;
+  $('#igGrid').innerHTML=ms.length?ms.sort((a,b)=>(a.data||'9').localeCompare(b.data||'9')||(a.ordem||0)-(b.ordem||0)).map(igCard).join(''):'<div class="empty" style="grid-column:1/-1">Nada registrado neste mês ainda. Arraste os arquivos acima ou use “Novo post”.</div>';
+}
+$('#igRail').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;igSel=b.dataset.m;renderIg()});
+function igSave(id,patch){if(!igCol)return Promise.resolve();patch.atualizadoEm=new Date().toISOString();
+  const p=(chain['ig'+id]||Promise.resolve()).then(()=>igCol.doc(id).update(patch)).catch(e=>toast('Não foi possível salvar: '+(e&&e.message||e)));chain['ig'+id]=p;return p}
+async function upFiles(files){const out=[];
+  if(!assets){toast('Envio de arquivos indisponível: confira a conexão com o Supabase.');return out}
+  for(const f of files){toast('Enviando '+f.name+'…');
+    try{out.push(await storeFile(f))}catch(e){upErr(f,e)}}
+  return out}
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function dropCreate(files){if(!igCol){toast('Abra o painel conectado para registrar.');return}
+  const up=await upFiles(files);
+  for(const f of up){const k=fileKind(f);
+    await igCol.doc(newId()).set({mes:igSel,titulo:f.nome.replace(/\.[^.]+$/,''),tipo:k==='vid'?'Reels':'Post',status:'Em produção',data:'',legenda:'',link:'',arquivos:[f],ordem:Date.now(),atualizadoEm:new Date().toISOString()}).catch(()=>toast('Não foi possível criar o post.'))}
+  if(up.length)toast(up.length+' post(s) criado(s) em '+nomeMes(igSel)+'.')}
+const D=$('#igDrop');D.querySelector('input').addEventListener('change',e=>{dropCreate([...e.target.files]);e.target.value=''});
+['dragover','dragleave','drop'].forEach(ev=>D.addEventListener(ev,e=>{e.preventDefault();D.classList.toggle('drag',ev==='dragover');if(ev==='drop')dropCreate([...e.dataTransfer.files])}));
+const G=$('#igGrid');
+G.addEventListener('change',async e=>{const t=e.target,c=t.closest('.pc');if(!c)return;const id=c.dataset.id,p=ig.find(x=>x.id===id);
+  if(t.dataset.act==='iup'){const up=await upFiles([...t.files]);t.value='';if(up.length){await igSave(id,{arquivos:[...(p.arquivos||[]),...up]});toast(up.length+' arquivo(s) anexado(s).')}return}
+  if(t.dataset.if==='status'){const v=t.value,patch={status:v};if(v==='Publicado'&&!p.data)patch.data=hoje();igSave(id,patch)}});
+G.addEventListener('click',async e=>{const b=e.target.closest('[data-act=iedit],[data-act=idel]');if(!b)return;const id=b.closest('.pc').dataset.id;
+  if(b.dataset.act==='iedit'){openIg(id);return}
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';toast('Clique de novo no botão vermelho para excluir o post.');setTimeout(()=>{if(b.isConnected)b.dataset.arm=''},4000);return}
+  try{await igCol.doc(id).delete();toast('Post excluído.')}catch(err){toast('Não foi possível excluir.')}});
+const dlg2=$('#dlg2'),fm2=$('#fm2');
+function drawDlgFiles(){$('#dlgFiles').innerHTML=igFiles.map((f,j)=>`<div class="fc">${ico(fileKind(f))}<a ${fh(f)}>${esc(f.nome)}</a><button type="button" data-j="${j}" aria-label="Remover ${esc(f.nome)}">${ico('x')}</button></div>`).join('')}
+$('#dlgFiles').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';toast('Clique de novo no botão vermelho para remover.');return}igFiles.splice(+b.dataset.j,1);drawDlgFiles()});
+fm2.elements.novos.addEventListener('change',e=>{const n=e.target.files.length;$('#dlgUpL').textContent=n?n+' arquivo(s) para enviar ao salvar':'Adicionar arquivo (qualquer formato)'});
+function openIg(id){igEdit=id;igDel=false;$('#del2').textContent='Excluir';$('#del2').style.display=id?'':'none';
+  const p=ig.find(x=>x.id===id)||{mes:igSel,tipo:'Post',status:'Em produção'};
+  $('#dlg2T').textContent=id?'Editar post':'Novo post';
+  $('#selMes2').innerHTML=K12().map(k=>`<option value="${k}"${k===p.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('');
+  for(const n of ['titulo','tipo','status','data','legenda','link'])fm2.elements[n].value=p[n]||(n==='tipo'?'Post':n==='status'?'Em produção':'');
+  for(const [k] of PM){const v=(p.metricas||{})[k];fm2.elements['pm_'+k].value=v==null?'':nf(v)}
+  igFiles=[...(p.arquivos||[])];drawDlgFiles();fm2.elements.novos.value='';$('#dlgUpL').textContent='Adicionar arquivo (qualquer formato)';
+  dlg2.showModal();fm2.elements.titulo.focus()}
+$('#igAdd').onclick=()=>{if(!igCol){toast('Abra o painel conectado para registrar.');return}openIg(null)};
+$('#cancel2').onclick=()=>dlg2.close();
+$('#del2').onclick=async()=>{if(!igDel){igDel=true;$('#del2').textContent='Confirmar exclusão';return}const id=igEdit;dlg2.close();try{await igCol.doc(id).delete();toast('Post excluído.')}catch(e){toast('Não foi possível excluir.')}};
+fm2.addEventListener('submit',async e=>{e.preventDefault();
+  const d={};for(const n of ['titulo','tipo','status','data','legenda','link','mes'])d[n]=fm2.elements[n].value.trim();
+  d.metricas={};for(const [k] of PM){const v=pnum(fm2.elements['pm_'+k].value);if(v!=null)d.metricas[k]=v}
+  if(!d.titulo)return;if(d.link&&!okUrl(d.link)){toast('Use um link completo começando com https://');return}
+  const novos=[...fm2.elements.novos.files],old=igEdit?(ig.find(x=>x.id===igEdit)?.arquivos||[]):[];dlg2.close();
+  const up=await upFiles(novos);d.arquivos=[...igFiles,...up];
+  if(igEdit){await igSave(igEdit,d);for(const f of old)if(!d.arquivos.some(x=>x.id===f.id)&&assets)assets.delete(f.id).catch(()=>{})}
+  else{try{await igCol.doc(newId()).set({...d,ordem:Date.now(),atualizadoEm:new Date().toISOString()});igSel=d.mes}catch(err){toast('Não foi possível criar o post.');return}}
+  toast('Post salvo.');renderIg()});
+igSel=ST0.igSel||null;setView();
+if(location.hash==='#instagram'||(!location.hash&&ST0.tab==='insta'))setTab('insta',true);
+
+renderRail();
+(async()=>{
+  const tm=setTimeout(()=>{if(!loaded&&$('#msg'))$('#msg').textContent='Não foi possível carregar os dados agora. Confira se você está conectado à sua conta e abra o painel de novo.'},10000);
+  try{db=window.claude?await claude.use('db'):null}catch(e){db=null}
+  if(!db){clearTimeout(tm);$('#list').innerHTML='<div class="empty">O painel ainda não está conectado ao Supabase. Preencha o arquivo <b>config.js</b> com a URL do projeto e a chave pública (anon key), como explica o README.</div>';return}
+  col=db.collection('atividades');
+  col.onSnapshot(s=>{clearTimeout(tm);loaded=true;rows=s.docs.map(d=>({...d.data(),id:d.id}));render()},
+    e=>{clearTimeout(tm);$('#list').innerHTML='<div class="empty">Sem permissão para ler as atividades ou falha de conexão.</div>'});
+  igmCol=db.collection('igmes');
+  igmCol.onSnapshot(s=>{igm={};for(const d of s.docs)igm[d.id]=d.data();if(tab==='insta')renderMetrics()},()=>{});
+  igCol=db.collection('instagram');
+  igCol.onSnapshot(s=>{ig=s.docs.map(d=>({...d.data(),id:d.id}));igLoaded=true;renderIg()},e=>{$('#igGrid').innerHTML='<div class="empty">Sem permissão para ler o Instagram ou falha de conexão.</div>'});
+  if(false)Promise.resolve(null).then(async d=>{try{
+    if(!d||d.fs||!d.install)return;const st=await d.install.state(),b=$('#inst');
+    if(st==='available'){b.hidden=false;b.onclick=async()=>{try{await d.install.request();toast('Instalação iniciada no app Claude.')}catch(e){toast('Não foi possível instalar agora.')}}}
+    else if(st==='installed'&&d.install.open){b.hidden=false;b.querySelector('span').textContent='Abrir app';b.onclick=()=>d.install.open()}
+  }catch(e){}});
+  Promise.resolve(claude.use('assets')).catch(()=>null).then(a=>{assets=a;if(!a)document.body.classList.add('noup')});
+})();
+}
+</script>
+<style>.noup .upb{display:none}</style>
+<script>
+{let ev=null;const b=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(x){}ev=null;b.hidden=true});
+window.addEventListener('appinstalled',()=>{b.hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body></html>
