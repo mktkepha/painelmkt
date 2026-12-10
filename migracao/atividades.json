@@ -1,0 +1,742 @@
+[
+ {
+  "id": "amxg7wuroi84y",
+  "data": {
+   "arquivos": [
+    {
+     "id": "migracao/arquivos/Kepha_Base_Comercial_Cases_e_Storytelling_v02.pdf",
+     "url": "migracao/arquivos/Kepha_Base_Comercial_Cases_e_Storytelling_v02.pdf",
+     "nome": "Kepha_Base_Comercial_Cases_e_Storytelling_v02.pdf",
+     "tam": 539022,
+     "tipo": "application/pdf",
+     "local": true
+    }
+   ],
+   "atualizadoEm": "2026-12-09T14:23:59.883Z",
+   "conclusao": "",
+   "descricao": "nesse pdf tem todos os dados colhidos dos cases que ja atuamos,",
+   "frente": "cases",
+   "link": "",
+   "mes": "",
+   "ordem": 1796826176196,
+   "prazo": "",
+   "responsavel": "andre",
+   "status": "Não iniciada",
+   "titulo": "BASE DE DADOS DOS CASES"
+  }
+ },
+ {
+  "id": "amxhv6apadxc8",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:01:54.095Z",
+   "conclusao": "",
+   "descricao": "apresentação do marcos dar uma melhorada",
+   "frente": "Cases",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796925714095,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "melhorar smarvision matcom"
+  }
+ },
+ {
+  "id": "amxhv99bnkkjo",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:04:12.276Z",
+   "conclusao": "",
+   "descricao": "video comercial sobre o smart Vision 40 segundos a 1 minuto",
+   "frente": "Audiovisual",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796925852276,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "video sobre o smart vision"
+  }
+ },
+ {
+  "id": "amxhvqiuc17a7",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:17:37.765Z",
+   "conclusao": "",
+   "descricao": "criar um video com audio do marcos",
+   "frente": "Audiovisual",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796926657765,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "video quem é a kepha de 1,30 minutos"
+  }
+ },
+ {
+  "id": "amxhw4u2kngv2",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:55:04.220Z",
+   "conclusao": "",
+   "descricao": "produzi video  que fala das funcionalizades do pop, o que faz, o que gera de valor.",
+   "frente": "Audiovisual",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796927325501,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "video cases o arcamon POP"
+  }
+ },
+ {
+  "id": "amxhw947hq4wj",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:32:05.261Z",
+   "conclusao": "",
+   "descricao": "o que é que como funciona",
+   "frente": "Audiovisual",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796927525261,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "video arcamon zap"
+  }
+ },
+ {
+  "id": "amxhx53w2b5k6",
+  "data": {
+   "arquivos": [],
+   "atualizadoEm": "2026-12-10T18:56:57.842Z",
+   "conclusao": "",
+   "descricao": "",
+   "frente": "Audiovisual",
+   "link": "",
+   "mes": "2027-01",
+   "ordem": 1796929017842,
+   "prazo": "2027-01-31",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "titulo": "vide case arcamon ZAP"
+  }
+ },
+ {
+  "id": "s010",
+  "data": {
+   "mes": "2027-02",
+   "titulo": "Estruturar produção audiovisual própria com IA",
+   "descricao": "Definir fluxo, ferramentas e padrões para ganhar autonomia, velocidade e escala.",
+   "frente": "IA no marketing",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-02-28",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 10,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s011",
+  "data": {
+   "mes": "2027-02",
+   "titulo": "Criar avatar digital do CEO",
+   "descricao": "Com autorização do Marcos: captação de referência, criação do avatar e primeiros testes.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-02-28",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 11,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s012",
+  "data": {
+   "mes": "2027-02",
+   "titulo": "Mapear portfólio de cases por área",
+   "descricao": "Aplicações já desenvolvidas em comercial, frete, estoque e atendimento, para apoiar discovery e vendas.",
+   "frente": "Cases",
+   "responsavel": "Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-02-28",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 12,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s013",
+  "data": {
+   "mes": "2027-03",
+   "titulo": "Validar avatar digital do CEO",
+   "descricao": "Aprovação pela direção conforme os critérios definidos.",
+   "frente": "Audiovisual",
+   "responsavel": "Marcos e diretoria",
+   "status": "Não iniciada",
+   "prazo": "2027-03-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 13,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s014",
+  "data": {
+   "mes": "2027-03",
+   "titulo": "Automatizar roteiros, edição e adaptação",
+   "descricao": "Reutilizar materiais e reduzir tarefas repetitivas com automações de IA.",
+   "frente": "IA no marketing",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-03-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 14,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s015",
+  "data": {
+   "mes": "2027-03",
+   "titulo": "Revisar narrativa do site Kepha",
+   "descricao": "Narrativa institucional, soluções e serviços em atuação.",
+   "frente": "Site Kepha",
+   "responsavel": "Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-03-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 15,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s016",
+  "data": {
+   "mes": "2027-04",
+   "titulo": "Vídeo executivo com avatar do Marcos #1",
+   "descricao": "Dores corporativas, desafios e valor entregue; foco no que a solução resolve, não em como funciona.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-04-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 16,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s017",
+  "data": {
+   "mes": "2027-04",
+   "titulo": "Apresentação institucional geral",
+   "descricao": "Consolidar visão e missão; verificar a diferença em relação à apresentação comercial já aprovada.",
+   "frente": "Materiais comerciais",
+   "responsavel": "André Timbola + Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-04-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 17,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s018",
+  "data": {
+   "mes": "2027-04",
+   "titulo": "Revisar logomarcas provisórias",
+   "descricao": "ArcaMon IA, Smart Vision e Rumo Certo IA: definir necessidades de identidade conforme prioridades.",
+   "frente": "Identidade visual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-04-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 18,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s019",
+  "data": {
+   "mes": "2027-05",
+   "titulo": "Kit da solução prioritária 1",
+   "descricao": "Apresentação comercial, site ou landing page, vídeos executivos e técnicos, materiais de apoio à prospecção.",
+   "frente": "Kit por solução",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-05-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 19,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s020",
+  "data": {
+   "mes": "2027-05",
+   "titulo": "Vídeo comercial de solução priorizada",
+   "descricao": "Transformar a apresentação da solução priorizada pela direção em vídeo comercial.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-05-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 20,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s021",
+  "data": {
+   "mes": "2027-06",
+   "titulo": "Vídeo informativo/comercial de agentes de IA",
+   "descricao": "Mostrar como os agentes auxiliam os processos do dia a dia das empresas.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-06-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 21,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s022",
+  "data": {
+   "mes": "2027-06",
+   "titulo": "Conteúdos estratégicos para o blog",
+   "descricao": "Novos conteúdos para fortalecer a autoridade da Kepha no site.",
+   "frente": "Site Kepha",
+   "responsavel": "André Timbola + Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-06-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 22,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s023",
+  "data": {
+   "mes": "2027-06",
+   "titulo": "Revisão semestral de indicadores",
+   "descricao": "Comparar com a linha de base: produtividade, qualidade e velocidade de entrega.",
+   "frente": "Indicadores",
+   "responsavel": "Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-06-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 23,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s024",
+  "data": {
+   "mes": "2027-07",
+   "titulo": "Vídeos explicativos das soluções",
+   "descricao": "Roteiro: cenário atual, onde entra a solução, dois pontos de destaque, dor e o que faz.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-07-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 24,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s025",
+  "data": {
+   "mes": "2027-07",
+   "titulo": "Kit da solução prioritária 2",
+   "descricao": "Apresentação, landing page, vídeos e materiais de prospecção da segunda solução priorizada.",
+   "frente": "Kit por solução",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-07-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 25,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s026",
+  "data": {
+   "mes": "2027-08",
+   "titulo": "Vídeos técnicos e demonstrativos",
+   "descricao": "Funcionamento e aplicações práticas, para contextos técnicos e comerciais.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-08-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 26,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s027",
+  "data": {
+   "mes": "2027-08",
+   "titulo": "Publicar cases e aplicações reais",
+   "descricao": "Problemas, soluções e resultados validados, quando disponíveis.",
+   "frente": "Cases",
+   "responsavel": "André Timbola + Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-08-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 27,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s028",
+  "data": {
+   "mes": "2027-09",
+   "titulo": "Vídeo executivo com avatar do Marcos #2",
+   "descricao": "Comunicação executiva recorrente sobre desafios e valor entregue.",
+   "frente": "Audiovisual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-09-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 28,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s029",
+  "data": {
+   "mes": "2027-09",
+   "titulo": "Conteúdos de autoridade no LinkedIn",
+   "descricao": "Posicionamento institucional e autoridade no ambiente corporativo.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-09-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 29,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s030",
+  "data": {
+   "mes": "2027-10",
+   "titulo": "Kit da solução prioritária 3",
+   "descricao": "Materiais completos da terceira solução priorizada pela direção.",
+   "frente": "Kit por solução",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-10-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 30,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s031",
+  "data": {
+   "mes": "2027-10",
+   "titulo": "Atualizar biblioteca de materiais",
+   "descricao": "Revisar e incluir tudo o que foi produzido no ano.",
+   "frente": "Biblioteca",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-10-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 31,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s032",
+  "data": {
+   "mes": "2027-11",
+   "titulo": "Novos cases",
+   "descricao": "Registrar aplicações concluídas no ano, com resultados validados.",
+   "frente": "Cases",
+   "responsavel": "André Timbola + Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-11-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 32,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s033",
+  "data": {
+   "mes": "2027-11",
+   "titulo": "Revisar identidade visual das soluções",
+   "descricao": "Validar versões finais das logomarcas conforme as prioridades.",
+   "frente": "Identidade visual",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-11-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 33,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s034",
+  "data": {
+   "mes": "2027-12",
+   "titulo": "Balanço anual de indicadores",
+   "descricao": "Relatório de ganhos reais de produtividade, qualidade e oportunidades originadas pelo marketing.",
+   "frente": "Indicadores",
+   "responsavel": "Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-12-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 34,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s035",
+  "data": {
+   "mes": "2027-12",
+   "titulo": "Planejamento de marketing 2028",
+   "descricao": "Proposta do próximo ciclo para alinhamento com a direção.",
+   "frente": "Gestão",
+   "responsavel": "Ederson",
+   "status": "Não iniciada",
+   "prazo": "2027-12-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 35,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s036",
+  "data": {
+   "mes": "2027-03",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-03-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 36,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s037",
+  "data": {
+   "mes": "2027-04",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-04-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 37,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s038",
+  "data": {
+   "mes": "2027-05",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-05-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 38,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s039",
+  "data": {
+   "mes": "2027-06",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-06-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 39,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s040",
+  "data": {
+   "mes": "2027-07",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-07-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 40,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s041",
+  "data": {
+   "mes": "2027-08",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-08-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 41,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s042",
+  "data": {
+   "mes": "2027-09",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-09-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 42,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s043",
+  "data": {
+   "mes": "2027-10",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-10-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 43,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s044",
+  "data": {
+   "mes": "2027-11",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-11-30",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 44,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ },
+ {
+  "id": "s045",
+  "data": {
+   "mes": "2027-12",
+   "titulo": "Pacote mensal de conteúdos para redes",
+   "descricao": "Produzir e adaptar conteúdos de apoio comercial para Instagram, LinkedIn e YouTube.",
+   "frente": "Redes sociais",
+   "responsavel": "André Timbola",
+   "status": "Não iniciada",
+   "prazo": "2027-12-31",
+   "conclusao": "",
+   "link": "",
+   "arquivos": [],
+   "ordem": 45,
+   "atualizadoEm": "2026-12-08T16:35:00Z"
+  }
+ }
+]
