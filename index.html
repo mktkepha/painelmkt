@@ -127,6 +127,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="seg" role="group" aria-label="Visão"><button id="vMes" aria-pressed="true">Mês</button><button id="vAno" aria-pressed="false">Ano inteiro</button></div></div>
   <div class="fl"><div id="stChips" style="display:contents"></div>
     <select id="fResp" aria-label="Filtrar por responsável"><option value="">Todos os responsáveis</option></select>
+    <select id="fSol" aria-label="Filtrar por solicitante"><option value="">Todos os solicitantes</option></select>
     <input id="fQ" type="search" placeholder="Buscar atividade…" aria-label="Buscar">
     <button class="chipf" id="selAll" aria-pressed="false">Selecionar todas</button></div>
   <div class="bulk" id="bulk" hidden><b id="bulkN"></b><button class="btn d" id="bulkDel">Excluir selecionadas</button><button class="btn g" id="bulkClr">Limpar seleção</button></div>
@@ -282,9 +283,10 @@ dialog{max-height:92vh;overflow:auto}
   <label>Título<input name="titulo" required></label>
   <label>Descrição<textarea name="descricao" rows="3"></textarea></label>
   <div class="two"><label>Frente<input name="frente" list="dlF"></label><label>Responsável<input name="responsavel" list="dlR"></label></div>
+  <label>Solicitado por (quem pediu o serviço)<input name="solicitante" list="dlS" placeholder="Ex.: Marcos, comercial, cliente…"></label>
   <div class="two"><label>Mês<select name="mes" id="selMes"></select></label><label>Prazo<input type="date" name="prazo"></label></div>
   <div class="act"><button class="btn d" type="button" id="del">Excluir</button><span class="sp"></span><button class="btn g" type="button" id="cancel">Cancelar</button><button class="btn" type="submit">Salvar</button></div>
-</form><datalist id="dlF"></datalist><datalist id="dlR"></datalist></dialog>
+</form><datalist id="dlF"></datalist><datalist id="dlR"></datalist><datalist id="dlS"></datalist></dialog>
 <dialog id="dlg2"><form class="fm" id="fm2">
   <h3 id="dlg2T">Post</h3>
   <label>Título<input name="titulo" required placeholder="Ex.: Reels lançamento Smart Vision"></label>
@@ -328,8 +330,8 @@ const open=new Set(),chain={},picked=new Set();
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3800)}
 function months(){const s=new Set(rows.map(r=>r.mes).filter(Boolean));for(let m=1;m<=12;m++)s.add('2027-'+pad(m));return [...s].sort()}
-function filtered(){const rp=$('#fResp').value,q=$('#fQ').value.trim().toLowerCase();
-  return rows.filter(r=>(!fSt||(fSt==='__late'?late(r):r.status===fSt))&&(!rp||r.responsavel===rp)&&(!q||[r.titulo,r.descricao,r.frente,r.responsavel].join(' ').toLowerCase().includes(q)))}
+function filtered(){const rp=$('#fResp').value,so=$('#fSol').value,q=$('#fQ').value.trim().toLowerCase();
+  return rows.filter(r=>(!fSt||(fSt==='__late'?late(r):r.status===fSt))&&(!rp||r.responsavel===rp)&&(!so||r.solicitante===so)&&(!q||[r.titulo,r.descricao,r.frente,r.responsavel,r.solicitante].join(' ').toLowerCase().includes(q)))}
 const sortRows=a=>a.sort((x,y)=>(x.prazo||'9').localeCompare(y.prazo||'9')||(x.ordem||0)-(y.ordem||0)||(x.titulo||'').localeCompare(y.titulo||''));
 function people(s){return String(s||'').split(/\s*\+\s*|\s+e\s+|,\s*/).map(x=>x.trim()).filter(Boolean)}
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
@@ -383,6 +385,9 @@ function renderChips(){
   const keep=$('#fResp').value,rs=[...new Set(rows.map(r=>r.responsavel).filter(Boolean))].sort();
   $('#fResp').innerHTML='<option value="">Todos os responsáveis</option>'+rs.map(x=>`<option${x===keep?' selected':''}>${esc(x)}</option>`).join('');
   $('#dlR').innerHTML=rs.map(x=>`<option value="${esc(x)}">`).join('');
+  const keepS=$('#fSol').value,ss=[...new Set(rows.map(r=>r.solicitante).filter(Boolean))].sort();
+  $('#fSol').innerHTML='<option value="">Todos os solicitantes</option>'+ss.map(x=>`<option${x===keepS?' selected':''}>${esc(x)}</option>`).join('');
+  $('#dlS').innerHTML=ss.map(x=>`<option value="${esc(x)}">`).join('');
   $('#dlF').innerHTML=[...new Set(rows.map(r=>r.frente).filter(Boolean))].sort().map(x=>`<option value="${esc(x)}">`).join('');
 }
 function itemHtml(r){
@@ -391,7 +396,7 @@ function itemHtml(r){
   const fList=fs.map((f,j)=>`<div class="fc">${ico(fileKind(f))}<a ${fh(f)}>${esc(f.nome)}</a><button data-act="rm" data-i="${j}" aria-label="Remover ${esc(f.nome)}">${ico('x')}</button></div>`).join('')||'<p>Nenhum arquivo enviado.</p>';
   return `<article class="it${open.has(r.id)?' open':''}${picked.has(r.id)?' pk':''}" data-id="${esc(r.id)}" style="--sc:var(--c${i})">
   <div class="row">
-    <div class="c-t"><label class="ck" title="Selecionar"><input type="checkbox" data-act="pick" aria-label="Selecionar ${esc(r.titulo)}"${picked.has(r.id)?' checked':''}></label><div><button class="tt" data-act="tog" aria-expanded="${open.has(r.id)}"><span>${esc(r.titulo||'Sem título')}</span>${ico('chev')}</button>${r.frente?`<span class="fr">${esc(r.frente)}</span>`:''}<select class="msel${r.mes?'':' no'}" data-f="mes" aria-label="Mês de ${esc(r.titulo)}"><option value="">${r.mes?'Mover para Geral':'Escolher mês…'}</option>${K12().map(k=>`<option value="${k}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('')}</select></div></div>
+    <div class="c-t"><label class="ck" title="Selecionar"><input type="checkbox" data-act="pick" aria-label="Selecionar ${esc(r.titulo)}"${picked.has(r.id)?' checked':''}></label><div><button class="tt" data-act="tog" aria-expanded="${open.has(r.id)}"><span>${esc(r.titulo||'Sem título')}</span>${ico('chev')}</button>${r.frente||r.solicitante?`<span class="fr">${esc([r.frente,r.solicitante?'Solicitado por '+r.solicitante:''].filter(Boolean).join(' · '))}</span>`:''}<select class="msel${r.mes?'':' no'}" data-f="mes" aria-label="Mês de ${esc(r.titulo)}"><option value="">${r.mes?'Mover para Geral':'Escolher mês…'}</option>${K12().map(k=>`<option value="${k}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('')}</select></div></div>
     <div class="c-a av">${avatars(r.responsavel)}</div>
     <div class="c-p pz${L?' late':''}" title="${L?'Atrasada':'Prazo'}">${ico('cal')}${fmt(r.prazo)}</div>
     <div class="c-s"><select class="st" data-f="status" aria-label="Status de ${esc(r.titulo)}">${ST.map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select></div>
@@ -400,7 +405,7 @@ function itemHtml(r){
     <div class="c-x acts"><button class="ib" data-act="edit" title="Editar" aria-label="Editar ${esc(r.titulo)}">${ico('edit')}</button><button class="ib del" data-act="delrow" title="Excluir" aria-label="Excluir ${esc(r.titulo)}">${ico('trash')}</button></div>
   </div>
   <div class="det">
-    <div><span class="lb">Descrição</span><p>${esc(r.descricao||'Sem descrição.')}</p><div class="tags">${r.responsavel?`<span>${esc(r.responsavel)}</span>`:''}${r.frente?`<span>${esc(r.frente)}</span>`:''}${L?'<span style="background:var(--red);color:#fff">Atrasada</span>':''}</div>
+    <div><span class="lb">Descrição</span><p>${esc(r.descricao||'Sem descrição.')}</p><div class="tags">${r.solicitante?`<span>Solicitado por ${esc(r.solicitante)}</span>`:''}${r.responsavel?`<span>Responsável: ${esc(r.responsavel)}</span>`:''}${r.frente?`<span>${esc(r.frente)}</span>`:''}${L?'<span style="background:var(--red);color:#fff">Atrasada</span>':''}</div>
       <div class="da"><button class="btn g" data-act="edit">Editar atividade</button></div></div>
     <div><label><span class="lb">Data de conclusão</span><input type="date" data-f="conclusao" value="${esc(r.conclusao||'')}"></label>
       <label style="display:block;margin-top:12px"><span class="lb">Link (OneDrive ou página)</span><input type="url" inputmode="url" data-f="link" placeholder="https://…" value="${esc(r.link||'')}"></label></div>
@@ -458,7 +463,7 @@ function setView(){$('#vMes').setAttribute('aria-pressed',view==='mes');$('#vAno
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel=b.dataset.m;view='mes';fSt='';setView();render();$('#atividades').scrollIntoView({behavior:'smooth'})});
 $('#vMes').onclick=()=>{view='mes';setView();render()};$('#vAno').onclick=()=>{view='ano';setView();render()};
 $('#stChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fSt=b.dataset.s;renderChips();renderList()});
-$('#fResp').addEventListener('change',renderList);$('#fQ').addEventListener('input',renderList);
+$('#fResp').addEventListener('change',renderList);$('#fSol').addEventListener('change',renderList);$('#fQ').addEventListener('input',renderList);
 
 const L=$('#list');
 L.addEventListener('change',e=>{
@@ -495,7 +500,7 @@ function openDlg(id){
   $('#dlgT').textContent=id?'Editar atividade':'Nova atividade';
   const ms=months();if(r.mes&&!ms.includes(r.mes))ms.push(r.mes);
   $('#selMes').innerHTML='<option value="">Geral (definir depois)</option>'+ms.sort().map(k=>`<option value="${esc(k)}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('');
-  for(const n of ['titulo','descricao','frente','responsavel','prazo'])fm.elements[n].value=r[n]||'';
+  for(const n of ['titulo','descricao','frente','responsavel','solicitante','prazo'])fm.elements[n].value=r[n]||'';
   dlg.showModal();fm.elements.titulo.focus();
 }
 $('#add').onclick=()=>{if(!col){toast('Abra o painel conectado para adicionar.');return}tab==='insta'?openIg(null):openDlg(null)};
@@ -503,7 +508,7 @@ $('#cancel').onclick=()=>dlg.close();
 $('#del').onclick=async()=>{if(!delArm){delArm=true;$('#del').textContent='Confirmar exclusão';return}
   const id=editId;dlg.close();try{await col.doc(id).delete();toast('Atividade excluída.')}catch(e){toast('Não foi possível excluir.')}};
 fm.addEventListener('submit',async e=>{e.preventDefault();
-  const d={};for(const n of ['titulo','descricao','frente','responsavel','prazo','mes'])d[n]=fm.elements[n].value.trim();
+  const d={};for(const n of ['titulo','descricao','frente','responsavel','solicitante','prazo','mes'])d[n]=fm.elements[n].value.trim();
   if(!d.titulo)return;
   if(d.mes&&!d.prazo)d.prazo=lastDay(d.mes);dlg.close();
   if(editId){save(editId,d)}else{
