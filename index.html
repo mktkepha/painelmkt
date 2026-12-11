@@ -136,7 +136,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <style>
 .grp{margin-bottom:26px}.grp h3{font-size:17px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}.grp h3 small{font-weight:400;color:var(--mut);font-size:13px}
-.hdr,.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 108px 190px 150px 120px 84px;gap:14px;align-items:center;padding:0 16px 0 20px}
+.hdr,.row{display:grid;grid-template-columns:minmax(0,1fr) 112px 56px 104px 180px 120px 112px 84px;gap:14px;align-items:center;padding:0 16px 0 20px}
 .hdr{font-size:12px;color:var(--mut);font-weight:600;padding-bottom:8px}
 .it{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:8px;position:relative;overflow:hidden}
 .it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sc)}
@@ -163,6 +163,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pri{appearance:none;border:0;border-radius:8px;padding:3px 8px;min-height:28px;min-width:46px;font-size:12px;font-weight:800;cursor:pointer;background:var(--pc);color:var(--pt,#fff);flex:none;text-align:center}
 .pri.none{background:transparent;color:var(--mut);border:1.5px dashed var(--line);font-weight:600}
 .tl{display:flex;align-items:center;gap:8px}
+.c-q .pri{width:100%;min-height:34px;font-size:12px;border-radius:999px;padding:4px 10px}
 .it.max{box-shadow:0 0 0 2px #c1121f,var(--sh)}
 .maxtag{display:inline-block;font-size:10px;font-weight:800;color:#c1121f;letter-spacing:.02em;margin-left:2px}
 .rsel{appearance:none;width:100%;margin-top:6px;min-height:32px;border:1.5px solid var(--c2);border-radius:999px;padding:3px 26px 3px 12px;font-size:12px;font-weight:600;color:var(--c2);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%237b55d8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center/12px;cursor:pointer}
@@ -190,8 +191,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .da{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.da .btn{min-height:38px;padding:6px 14px;font-size:13px}
 .empty{background:var(--card);border-radius:14px;padding:28px;color:var(--mut);text-align:center;box-shadow:var(--sh)}
 @media(max-width:1000px){.hdr{display:none}
- .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"t t x" "p s s" "f a l";row-gap:10px;padding-top:12px;padding-bottom:12px}
- .row>.c-t{grid-area:t}.row>.c-a{grid-area:a}.row>.c-p{grid-area:p}.row>.c-s{grid-area:s}.row>.c-f{grid-area:f}.row>.c-l{grid-area:l;justify-self:end}.row>.c-x{grid-area:x;align-self:start}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"t t x" "q a p" "s s s" "f f l";row-gap:10px;padding-top:12px;padding-bottom:12px}
+ .row>.c-t{grid-area:t}.row>.c-a{grid-area:a}.row>.c-p{grid-area:p}.row>.c-s{grid-area:s}.row>.c-f{grid-area:f}.row>.c-l{grid-area:l;justify-self:end}.row>.c-x{grid-area:x;align-self:start}.row>.c-q{grid-area:q}
  .det{grid-template-columns:1fr}}
 </style>
 <main class="wrap" style="padding-bottom:60px" id="list"><div class="empty" id="msg">Carregando atividades…</div></main>
@@ -325,7 +326,7 @@ const PRI=['P0','P1','P2','P3','P4','P5'],PRL=['Máxima','Máxima','Alta','Médi
 const EXEC=['André Timbola','André Timbola + Ederson','Ederson','Felipe'];
 const REVS=['André Timbola','Ederson','Felipe','Marcos'];
 const pIdx=v=>PRI.indexOf(v);
-const priSel=(v,attrs)=>{const i=pIdx(v);return `<select class="pri${i<0?' none':''}" ${attrs} style="--pc:${i<0?'transparent':PRC[i]};--pt:${i<0?'':PRT[i]}" title="Prioridade"><option value=""${i<0?' selected':''} style="background:#fff;color:#333">P?</option>${PRI.map((x,j)=>`<option value="${x}"${x===v?' selected':''} style="background:${PRC[j]};color:${PRT[j]}">${x} · ${PRL[j]}</option>`).join('')}</select>`};
+const priSel=(v,attrs)=>{const i=pIdx(v);return `<select class="pri${i<0?' none':''}" ${attrs} style="--pc:${i<0?'transparent':PRC[i]};--pt:${i<0?'':PRT[i]}" title="Prioridade"><option value=""${i<0?' selected':''} style="background:#fff;color:#333">Definir</option>${PRI.map((x,j)=>`<option value="${x}"${x===v?' selected':''} style="background:${PRC[j]};color:${PRT[j]}">${x} · ${PRL[j]}</option>`).join('')}</select>`};
 const uniq=a=>[...new Set(a.filter(Boolean))];
 const AVC=['#1f5fd1','#0b1f3a','#14a066','#7b55d8','#d98a00','#c2416b','#0f8a9d'];
 const $=s=>document.querySelector(s);
@@ -413,7 +414,8 @@ function itemHtml(r){
   const fList=fs.map((f,j)=>`<div class="fc">${ico(fileKind(f))}<a ${fh(f)}>${esc(f.nome)}</a><button data-act="rm" data-i="${j}" aria-label="Remover ${esc(f.nome)}">${ico('x')}</button></div>`).join('')||'<p>Nenhum arquivo enviado.</p>';
   return `<article class="it${open.has(r.id)?' open':''}${picked.has(r.id)?' pk':''}${pIdx(r.prioridade)>=0&&pIdx(r.prioridade)<=1&&r.status!=='Concluída'?' max':''}" data-id="${esc(r.id)}" style="--sc:var(--c${i})">
   <div class="row">
-    <div class="c-t"><label class="ck" title="Selecionar"><input type="checkbox" data-act="pick" aria-label="Selecionar ${esc(r.titulo)}"${picked.has(r.id)?' checked':''}></label><div><div class="tl">${priSel(r.prioridade,`data-f="prioridade" aria-label="Prioridade de ${esc(r.titulo)}"`)}<button class="tt" data-act="tog" aria-expanded="${open.has(r.id)}"><span>${esc(r.titulo||'Sem título')}</span>${ico('chev')}</button></div>${r.frente||r.solicitante?`<span class="fr">${esc([r.frente,r.solicitante?'Solicitado por '+r.solicitante:''].filter(Boolean).join(' · '))}</span>`:''}<select class="msel${r.mes?'':' no'}" data-f="mes" aria-label="Mês de ${esc(r.titulo)}"><option value="">${r.mes?'Mover para Geral':'Escolher mês…'}</option>${K12().map(k=>`<option value="${k}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('')}</select></div></div>
+    <div class="c-t"><label class="ck" title="Selecionar"><input type="checkbox" data-act="pick" aria-label="Selecionar ${esc(r.titulo)}"${picked.has(r.id)?' checked':''}></label><div><div class="tl"><button class="tt" data-act="tog" aria-expanded="${open.has(r.id)}"><span>${esc(r.titulo||'Sem título')}</span>${ico('chev')}</button></div>${r.frente||r.solicitante?`<span class="fr">${esc([r.frente,r.solicitante?'Solicitado por '+r.solicitante:''].filter(Boolean).join(' · '))}</span>`:''}<select class="msel${r.mes?'':' no'}" data-f="mes" aria-label="Mês de ${esc(r.titulo)}"><option value="">${r.mes?'Mover para Geral':'Escolher mês…'}</option>${K12().map(k=>`<option value="${k}"${k===r.mes?' selected':''}>${esc(nomeMes(k))}</option>`).join('')}</select></div></div>
+    <div class="c-q">${priSel(r.prioridade,`data-f="prioridade" aria-label="Prioridade de ${esc(r.titulo)}"`)}</div>
     <div class="c-a av">${avatars(r.responsavel)}</div>
     <div class="c-p pz${L?' late':''}" title="${L?'Atrasada':'Prazo'}">${ico('cal')}${fmt(r.prazo)}</div>
     <div class="c-s"><select class="st" data-f="status" aria-label="Status de ${esc(r.titulo)}">${ST.map((s,j)=>`<option${s===r.status?' selected':''} style="background:${STHEX[j]};color:#fff">${s}</option>`).join('')}</select>${r.status==='Em revisão'?`<select class="rsel${r.revisor?'':' no'}" data-f="revisor" aria-label="Responsável pela revisão"><option value="">Quem revisa?</option>${uniq([...REVS,...rows.map(x=>x.revisor),r.revisor]).map(x=>`<option${x===r.revisor?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}</div>
@@ -432,7 +434,7 @@ function itemHtml(r){
 function groupHtml(k,rs,title){
   const c=rs.filter(r=>r.status==='Concluída').length;
   return `<div class="grp">${title?`<h3>${esc(nomeMes(k))}<small>${c} de ${rs.length} concluídas</small></h3>`:''}
-  ${rs.length?'<div class="hdr"><span style="padding-left:34px">Atividade</span><span>Resp.</span><span>Prazo</span><span>Status</span><span>Arquivos</span><span>Link</span><span style="text-align:right">Ações</span></div>'+sortRows(rs).map(itemHtml).join(''):(k==='geral'?'<div class="empty">Nenhuma atividade em Geral. Use “Nova atividade” para cadastrar aqui e depois escolha o mês na própria linha.</div>':'<div class="empty">Nenhuma atividade neste mês com esses filtros.</div>')}</div>`;
+  ${rs.length?'<div class="hdr"><span style="padding-left:34px">Atividade</span><span>Prioridade</span><span>Resp.</span><span>Prazo</span><span>Status</span><span>Arquivos</span><span>Link</span><span style="text-align:right">Ações</span></div>'+sortRows(rs).map(itemHtml).join(''):(k==='geral'?'<div class="empty">Nenhuma atividade em Geral. Use “Nova atividade” para cadastrar aqui e depois escolha o mês na própria linha.</div>':'<div class="empty">Nenhuma atividade neste mês com esses filtros.</div>')}</div>`;
 }
 function renderList(){
   const a=document.activeElement;
